@@ -3,200 +3,269 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f7f7f4" />
-  <meta name="description" content="Portfolio of Ishita Kapoor — experience across financial services, global markets operations, financial modelling, and business development." />
+  <meta name="theme-color" content="#080d14" />
+  <meta name="description" content="Ishita Kapoor — financial services, business analysis and technology-enabled operations." />
   <meta property="og:title" content="Ishita Kapoor | Portfolio" />
-  <meta property="og:description" content="Finance, business operations and technology." />
-  <title>Ishita Kapoor | Portfolio</title>
+  <meta property="og:description" content="Finance, operations and technology — turning complex business work into measurable outcomes." />
+  <title>Ishita Kapoor — Finance, Operations & Technology</title>
   <style>
     :root {
-      --paper: #f7f7f4;
-      --surface: #ffffff;
-      --ink: #202622;
-      --muted: #68716b;
-      --line: #e2e6e0;
-      --accent: #38634f;
-      --accent-dark: #284b3a;
-      --accent-pale: #eaf0eb;
-      --max: 1120px;
-      --radius: 16px;
-      --shadow: 0 18px 50px rgba(26, 39, 30, .06);
+      color-scheme: dark;
+      --bg: #080d14;
+      --bg-soft: #0c131d;
+      --panel: rgba(16, 26, 39, .82);
+      --panel-solid: #101a27;
+      --panel-raised: #142235;
+      --ink: #edf3f8;
+      --muted: #9aa9b9;
+      --subtle: #708196;
+      --line: rgba(157, 180, 205, .15);
+      --line-strong: rgba(157, 180, 205, .26);
+      --accent: #8be0c4;
+      --accent-2: #8bb9ff;
+      --accent-soft: rgba(139, 224, 196, .11);
+      --max: 1160px;
+      --radius: 18px;
+      --shadow: 0 26px 80px rgba(0, 0, 0, .28);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 94px; }
     body {
       margin: 0;
-      background: var(--paper);
+      min-width: 320px;
+      background: var(--bg);
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(47, 112, 119, .19), transparent 34%),
+        radial-gradient(ellipse at 88% 18%, rgba(54, 89, 151, .16), transparent 32%),
+        linear-gradient(180deg, #080d14 0%, #0a111b 48%, #080d14 100%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: .16;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(195, 216, 238, .45) .6px, transparent .6px);
+      background-size: 27px 27px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
     }
     a { color: inherit; text-decoration: none; }
-    a:hover { color: var(--accent); }
     button { font: inherit; }
-    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
-    .site-header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(247, 247, 244, .9);
-      border-bottom: 1px solid rgba(226, 230, 224, .85);
-      backdrop-filter: blur(14px);
-    }
-    .nav {
-      min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px;
-    }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
-    .brand-mark {
-      display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%;
-      background: var(--accent); color: #fff; font-family: Georgia, serif; font-size: 14px; font-weight: 600;
-    }
-    .nav-links { display: flex; align-items: center; gap: 27px; }
-    .nav-links a { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .035em; transition: color .2s ease; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
-    .nav-cta { padding: 9px 15px; border: 1px solid #cbd5cd; border-radius: 99px; color: var(--accent-dark) !important; }
-    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 9px; padding: 8px 10px; cursor: pointer; }
+    ::selection { background: rgba(139, 224, 196, .3); color: #fff; }
+    .wrap { width: min(var(--max), calc(100% - 52px)); margin: 0 auto; }
+    .scroll-progress { position: fixed; inset: 0 auto auto 0; z-index: 60; width: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 14px rgba(139, 224, 196, .55); }
+    .ambient { position: absolute; width: 390px; height: 390px; border-radius: 50%; filter: blur(85px); opacity: .12; pointer-events: none; animation: drift 16s ease-in-out infinite alternate; }
+    .ambient.one { top: 110px; right: -210px; background: #4f8fd0; }
+    .ambient.two { top: 780px; left: -250px; width: 330px; height: 330px; background: #38a88d; animation-delay: -7s; }
+    @keyframes drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-34px, 28px, 0) scale(1.12); } }
 
-    .hero { padding: 104px 0 86px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(8, 13, 20, .76);
+      border-bottom: 1px solid rgba(157, 180, 205, .1);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 13px; font-weight: 700; letter-spacing: .015em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgba(139, 224, 196, .42); border-radius: 11px;
+      background: linear-gradient(145deg, rgba(139, 224, 196, .2), rgba(139, 185, 255, .08));
+      color: var(--accent); font-family: Georgia, serif; font-size: 14px;
+      box-shadow: inset 0 0 18px rgba(139, 224, 196, .06);
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { position: relative; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .045em; transition: color .2s ease; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+    .nav-links .nav-cta { padding: 9px 14px; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--accent); }
+    .nav-links .nav-cta::after { display: none; }
+    .nav-links .nav-cta:hover { border-color: rgba(139, 224, 196, .55); background: var(--accent-soft); }
+    .menu-toggle { display: none; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); border-radius: 10px; padding: 8px 11px; cursor: pointer; }
+
+    .hero { position: relative; padding: 112px 0 78px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, .72fr); gap: 72px; align-items: center; }
+    .eyebrow, .section-index { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-size: 10px; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
     .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--accent); }
     h1, h2, h3, p { margin-top: 0; }
-    h1 {
-      max-width: 850px; margin: 25px 0 22px; font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(54px, 8vw, 96px); font-weight: 400; letter-spacing: -.065em; line-height: .99;
-    }
+    h1 { max-width: 780px; margin: 24px 0 23px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(54px, 7.1vw, 88px); font-weight: 400; letter-spacing: -.067em; line-height: .99; }
     h1 .accent { color: var(--accent); font-style: italic; }
-    .hero-copy { max-width: 670px; margin-bottom: 30px; color: #5f6962; font-size: clamp(16px, 2vw, 19px); line-height: 1.8; }
+    .hero-copy { max-width: 680px; margin: 0 0 29px; color: #aebdcc; font-size: clamp(16px, 1.8vw, 18px); line-height: 1.85; }
+    .hero-copy strong { color: var(--ink); font-weight: 600; }
     .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-    .button {
-      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
-      min-height: 46px; padding: 0 18px; border: 1px solid var(--accent); border-radius: 99px;
-      background: var(--accent); color: white; font-size: 12px; font-weight: 700; letter-spacing: .025em;
-      transition: transform .2s ease, background .2s ease, border-color .2s ease;
-    }
-    .button:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: white; transform: translateY(-2px); }
-    .button.secondary { background: transparent; color: var(--ink); border-color: #d4dbd4; }
-    .button.secondary:hover { background: white; border-color: var(--accent); color: var(--accent); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 18px; border: 1px solid rgba(139, 224, 196, .65); border-radius: 99px; background: var(--accent); color: #07130f; font-size: 11px; font-weight: 800; letter-spacing: .025em; transition: transform .22s ease, box-shadow .22s ease, background .22s ease; }
+    .button:hover { transform: translateY(-3px); background: #a4f0d8; color: #07130f; box-shadow: 0 12px 30px rgba(139, 224, 196, .16); }
+    .button.secondary { border-color: var(--line-strong); background: rgba(255, 255, 255, .025); color: var(--ink); }
+    .button.secondary:hover { border-color: rgba(139, 224, 196, .48); background: var(--accent-soft); color: var(--accent); box-shadow: none; }
     .button svg { width: 14px; height: 14px; }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 54px; padding-top: 23px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 43px; color: var(--muted); font-size: 11px; }
     .hero-meta span { display: inline-flex; gap: 8px; align-items: center; }
-    .hero-meta strong { color: var(--ink); font-weight: 650; }
-    .dot { width: 5px; height: 5px; display: inline-block; border-radius: 50%; background: var(--accent); }
+    .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px rgba(139, 224, 196, .6); }
+    .hero-card { position: relative; padding: 29px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 22px; background: linear-gradient(155deg, rgba(24, 39, 57, .9), rgba(12, 21, 32, .9)); box-shadow: var(--shadow); animation: card-rise .9s .15s both cubic-bezier(.2,.7,.25,1); }
+    .hero-card::before { content: ""; position: absolute; width: 230px; height: 230px; top: -125px; right: -95px; border: 1px solid rgba(139, 224, 196, .2); border-radius: 50%; box-shadow: 0 0 0 24px rgba(139, 224, 196, .025), 0 0 0 49px rgba(139, 224, 196, .018); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 27px; color: var(--subtle); font-size: 9px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+    .availability { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); letter-spacing: .09em; }
+    .availability::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(139, 224, 196, .1); }
+    .monogram { display: grid; place-items: center; width: 78px; height: 78px; margin-bottom: 21px; border: 1px solid rgba(139, 224, 196, .36); border-radius: 21px; background: linear-gradient(145deg, rgba(139, 224, 196, .16), rgba(139, 185, 255, .12)); color: var(--accent); font-family: Georgia, serif; font-size: 28px; letter-spacing: -.06em; }
+    .hero-card h2 { margin: 0 0 5px; font-family: Georgia, serif; font-size: 26px; font-weight: 400; letter-spacing: -.04em; }
+    .hero-card .role { margin: 0; color: var(--muted); font-size: 12px; }
+    .card-divider { height: 1px; margin: 24px 0 19px; background: var(--line); }
+    .card-row { display: flex; justify-content: space-between; gap: 15px; margin: 11px 0; font-size: 11px; }
+    .card-row span:first-child { color: var(--subtle); }
+    .card-row span:last-child { color: #d8e2ec; text-align: right; }
+    .hero-card-foot { margin-top: 22px; color: var(--subtle); font-size: 10px; }
+    @keyframes card-rise { from { opacity: 0; transform: translateY(20px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .hero-enter { animation: enter-up .8s both cubic-bezier(.2,.7,.25,1); }
+    .hero-enter.delay-1 { animation-delay: .08s; }
+    .hero-enter.delay-2 { animation-delay: .16s; }
+    @keyframes enter-up { from { opacity: 0; transform: translateY(19px); } to { opacity: 1; transform: translateY(0); } }
 
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line); box-shadow: var(--shadow); }
-    .stat { background: var(--surface); padding: 25px 27px 23px; }
-    .stat strong { display: block; margin-bottom: 5px; font-family: Georgia, serif; font-size: 35px; font-weight: 400; letter-spacing: -.05em; color: var(--accent-dark); }
-    .stat span { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--line); box-shadow: var(--shadow); }
+    .stat { min-height: 126px; padding: 24px 25px 21px; background: rgba(14, 23, 34, .96); transition: background .25s ease; }
+    .stat:hover { background: #142235; }
+    .stat strong { display: block; margin-bottom: 4px; color: var(--accent); font-family: Georgia, serif; font-size: 37px; font-weight: 400; letter-spacing: -.055em; }
+    .stat span { display: block; max-width: 205px; color: var(--muted); font-size: 10px; line-height: 1.6; }
 
-    .section { padding: 105px 0; }
+    .section { padding: 104px 0; }
     .section + .section { border-top: 1px solid var(--line); }
-    .section-head { display: grid; grid-template-columns: 230px 1fr; gap: 38px; margin-bottom: 46px; }
-    .section-index { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    h2 { margin: 9px 0 0; font-family: Georgia, serif; font-size: clamp(36px, 5vw, 54px); font-weight: 400; letter-spacing: -.045em; line-height: 1.05; }
-    .section-intro { max-width: 650px; align-self: end; margin: 0 0 3px; color: var(--muted); font-size: 15px; }
-
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .about-card { padding: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-    .about-card h3 { margin-bottom: 12px; font-family: Georgia, serif; font-size: 24px; font-weight: 400; letter-spacing: -.02em; }
-    .about-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .section-head { display: grid; grid-template-columns: 235px 1fr; gap: 44px; margin-bottom: 43px; }
+    .section-index { color: var(--accent); }
+    h2.section-title { margin: 10px 0 0; font-family: Georgia, serif; font-size: clamp(36px, 4.5vw, 54px); font-weight: 400; letter-spacing: -.05em; line-height: 1.04; }
+    .section-intro { max-width: 700px; align-self: end; margin: 0 0 4px; color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 17px; }
+    .about-card { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    .about-card h3 { margin: 0 0 13px; font-family: Georgia, serif; font-size: 24px; font-weight: 400; letter-spacing: -.025em; }
+    .about-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
     .focus-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 19px; }
-    .tag { padding: 6px 10px; border: 1px solid var(--line); border-radius: 99px; color: #55635a; background: #fbfcfa; font-size: 11px; font-weight: 600; }
+    .tag { display: inline-flex; align-items: center; padding: 6px 10px; border: 1px solid rgba(157, 180, 205, .17); border-radius: 99px; background: rgba(255, 255, 255, .025); color: #b8c7d5; font-size: 10px; font-weight: 650; letter-spacing: .015em; transition: border-color .2s ease, color .2s ease, background .2s ease; }
+    .tag:hover { border-color: rgba(139, 224, 196, .42); background: var(--accent-soft); color: var(--accent); }
+    .approach-list { display: grid; gap: 14px; margin-top: 3px; }
+    .approach-item { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+    .approach-num { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid rgba(139, 224, 196, .3); border-radius: 8px; color: var(--accent); font-size: 10px; font-weight: 750; }
+    .approach-item strong { display: block; margin-bottom: 2px; color: var(--ink); font-size: 12px; }
+    .approach-item span { display: block; color: var(--muted); font-size: 11px; line-height: 1.65; }
 
-    .experience-list { border-top: 1px solid var(--line); }
-    .experience-item { display: grid; grid-template-columns: 230px 1fr; gap: 38px; padding: 31px 0 33px; border-bottom: 1px solid var(--line); }
-    .role-date { color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .045em; text-transform: uppercase; }
-    .role-date .date { display: block; margin-top: 7px; color: #89918b; font-weight: 500; letter-spacing: 0; text-transform: none; }
-    .role-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; margin-bottom: 5px; }
-    .role-title h3 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -.025em; }
-    .role-title .position { color: var(--accent); font-size: 13px; }
-    .role-location { color: #89918b; font-size: 12px; }
-    .experience-item ul { margin: 13px 0 0; padding-left: 19px; color: var(--muted); }
-    .experience-item li { margin: 7px 0; padding-left: 3px; font-size: 13px; line-height: 1.75; }
+    .experience-list { position: relative; border-top: 1px solid var(--line); }
+    .experience-item { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 44px; padding: 29px 0 31px; border-bottom: 1px solid var(--line); }
+    .role-date { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .075em; text-transform: uppercase; }
+    .role-date .date { display: block; margin-top: 7px; color: var(--subtle); font-weight: 500; letter-spacing: 0; text-transform: none; }
+    .role-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 11px; margin-bottom: 8px; }
+    .role-title h3 { margin: 0; color: var(--ink); font-size: 16px; font-weight: 700; letter-spacing: -.025em; }
+    .role-title .position { color: var(--accent); font-size: 12px; }
+    .role-location { color: var(--subtle); font-size: 11px; }
+    .experience-item ul { margin: 10px 0 0; padding-left: 17px; color: var(--muted); }
+    .experience-item li { margin: 6px 0; padding-left: 4px; font-size: 12px; line-height: 1.8; }
     .experience-item li::marker { color: var(--accent); }
-    .tools-line { margin-top: 13px; color: #7a837c; font-size: 11px; }
-    .tools-line strong { color: #4d5a51; }
+    .tools-line { margin-top: 12px; color: var(--subtle); font-size: 10px; }
+    .tools-line strong { color: #bdcbd8; font-weight: 650; }
 
     .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .education-card { min-height: 180px; padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-    .education-card.featured { grid-column: 1 / -1; background: var(--accent-pale); border-color: #dce6de; }
-    .education-date { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
-    .education-card h3 { margin: 11px 0 7px; font-family: Georgia, serif; font-size: 23px; font-weight: 400; letter-spacing: -.025em; }
-    .education-card p { margin: 0; color: var(--muted); font-size: 13px; }
-    .education-card .sub { margin-top: 12px; color: #657169; font-size: 11px; }
+    .education-card { min-height: 180px; padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .education-card:hover, .leadership-card:hover, .skill-card:hover { transform: translateY(-4px); border-color: rgba(139, 224, 196, .34); background: rgba(20, 34, 53, .94); }
+    .education-card.featured { grid-column: 1 / -1; background: linear-gradient(110deg, rgba(34, 68, 67, .55), rgba(16, 31, 48, .85)); border-color: rgba(139, 224, 196, .24); }
+    .education-date { color: var(--accent); font-size: 9px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .education-card h3 { margin: 10px 0 7px; font-family: Georgia, serif; font-size: 22px; font-weight: 400; letter-spacing: -.025em; }
+    .education-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .education-card .sub { margin-top: 11px; color: var(--subtle); font-size: 10px; }
+    .cert-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+    .cert-list span { padding: 5px 8px; border-radius: 6px; background: rgba(139, 224, 196, .08); color: #b8d8ce; font-size: 9px; font-weight: 650; }
 
     .leadership-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .leadership-card { padding: 25px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-    .leadership-card .date { color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .leadership-card h3 { margin: 12px 0 4px; font-size: 16px; line-height: 1.4; letter-spacing: -.02em; }
-    .leadership-card .position { margin-bottom: 13px; color: var(--muted); font-size: 12px; }
-    .leadership-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .leadership-card, .skill-card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .leadership-card .date { color: var(--accent); font-size: 9px; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .leadership-card h3 { margin: 11px 0 3px; font-size: 15px; line-height: 1.45; letter-spacing: -.02em; }
+    .leadership-card .position { margin-bottom: 12px; color: var(--muted); font-size: 11px; }
+    .leadership-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
 
     .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .skill-card { padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
-    .skill-card h3 { margin-bottom: 16px; font-family: Georgia, serif; font-size: 23px; font-weight: 400; }
+    .skill-card h3 { margin: 0 0 15px; font-family: Georgia, serif; font-size: 22px; font-weight: 400; }
     .skill-card .focus-list { margin-top: 0; }
-    .skill-card .tag { font-size: 12px; }
-    .skill-note { margin: 15px 0 0; color: #879088; font-size: 11px; }
+    .skill-card .tag { font-size: 10px; }
+    .skill-note { margin: 13px 0 0; color: var(--subtle); font-size: 10px; }
 
-    .contact-panel { display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: end; padding: 42px; border-radius: 20px; background: #202d25; color: #f4f6f2; }
-    .contact-panel .section-index { color: #a9c5b1; }
-    .contact-panel h2 { max-width: 580px; margin: 13px 0 14px; font-size: clamp(36px, 5vw, 55px); }
-    .contact-panel p { max-width: 480px; margin: 0; color: #bec9c0; font-size: 13px; }
-    .contact-panel .button { background: #e8efe9; border-color: #e8efe9; color: #243d2e; white-space: nowrap; }
-    .contact-panel .button:hover { background: white; }
-    .contact-details { display: flex; flex-wrap: wrap; gap: 18px 25px; margin-top: 28px; }
-    .contact-details a { color: #dce6de; font-size: 12px; }
-    .contact-details a:hover { color: white; text-decoration: underline; text-underline-offset: 4px; }
-    footer { padding: 28px 0 35px; color: #849087; font-size: 11px; }
+    .contact-panel { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: end; overflow: hidden; padding: 42px; border: 1px solid rgba(139, 224, 196, .25); border-radius: 22px; background: linear-gradient(120deg, rgba(23, 56, 54, .82), rgba(16, 29, 45, .94) 64%); box-shadow: var(--shadow); }
+    .contact-panel::after { content: "IK"; position: absolute; right: 190px; bottom: -105px; color: rgba(209, 239, 231, .035); font-family: Georgia, serif; font-size: 260px; line-height: 1; pointer-events: none; }
+    .contact-panel .section-index { color: var(--accent); }
+    .contact-panel h2 { max-width: 580px; margin: 12px 0 12px; font-family: Georgia, serif; font-size: clamp(36px, 5vw, 54px); font-weight: 400; letter-spacing: -.05em; line-height: 1.05; }
+    .contact-panel p { max-width: 490px; margin: 0; color: #b4c4d1; font-size: 12px; }
+    .contact-panel .button { position: relative; z-index: 1; white-space: nowrap; }
+    .contact-details { display: flex; flex-wrap: wrap; gap: 13px 23px; margin-top: 25px; }
+    .contact-details a { color: #cfdddF; font-size: 11px; transition: color .2s ease; }
+    .contact-details a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+    footer { padding: 27px 0 34px; color: var(--subtle); font-size: 10px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
-    .footer-inner a { color: var(--muted); }
+    .footer-inner a { color: var(--muted); transition: color .2s ease; }
+    .footer-inner a:hover { color: var(--accent); }
 
-    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.25,1); }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal.delay-a { transition-delay: .08s; }
+    .reveal.delay-b { transition-delay: .16s; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-    @media (max-width: 820px) {
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(245px, .78fr); gap: 35px; }
       .nav-links { gap: 16px; }
-      .section-head, .experience-item { grid-template-columns: 175px 1fr; gap: 25px; }
+      .section-head, .experience-item { grid-template-columns: 195px 1fr; gap: 28px; }
       .leadership-list { grid-template-columns: 1fr 1fr; }
-      .contact-panel { grid-template-columns: 1fr; align-items: start; }
     }
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .wrap { width: min(var(--max), calc(100% - 36px)); }
-      .nav { min-height: 66px; }
+      .nav { min-height: 68px; }
       .menu-toggle { display: inline-flex; }
-      .nav-links {
-        display: none; position: absolute; left: 0; right: 0; top: 66px; padding: 17px 22px 22px;
-        flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line);
-      }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 68px; padding: 13px 22px 21px; flex-direction: column; align-items: stretch; gap: 0; background: rgba(8, 13, 20, .98); border-bottom: 1px solid var(--line); }
       .nav-links.open { display: flex; }
       .nav-links a { padding: 11px 0; }
-      .nav-links .nav-cta { margin-top: 8px; text-align: center; }
-      .hero { padding: 75px 0 65px; }
-      h1 { font-size: clamp(52px, 16vw, 76px); }
-      .hero-meta { gap: 12px 18px; margin-top: 38px; }
+      .nav-links a::after { display: none; }
+      .nav-links .nav-cta { margin-top: 8px; padding: 10px 14px; text-align: center; }
+      .hero { padding: 72px 0 58px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      h1 { font-size: clamp(52px, 15vw, 76px); }
+      .hero-card { max-width: 460px; }
+      .hero-meta { gap: 11px 17px; margin-top: 33px; }
       .stats { grid-template-columns: 1fr 1fr; }
-      .stat { padding: 19px; }
-      .stat strong { font-size: 31px; }
-      .section { padding: 76px 0; }
-      .section-head { display: block; margin-bottom: 30px; }
+      .stat { min-height: 112px; padding: 18px; }
+      .stat strong { font-size: 32px; }
+      .section { padding: 77px 0; }
+      .section-head { display: block; margin-bottom: 29px; }
       .section-intro { margin-top: 17px; }
       .about-grid, .education-grid, .skills-grid { grid-template-columns: 1fr; }
       .education-card.featured { grid-column: auto; }
-      .experience-item { grid-template-columns: 1fr; gap: 10px; padding: 25px 0; }
+      .experience-item { grid-template-columns: 1fr; gap: 9px; padding: 24px 0; }
       .role-date .date { display: inline; margin-left: 8px; }
       .leadership-list { grid-template-columns: 1fr; }
-      .contact-panel { padding: 30px 24px; }
+      .contact-panel { grid-template-columns: 1fr; align-items: start; padding: 30px 23px; }
+      .contact-panel::after { right: 20px; bottom: -85px; font-size: 200px; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
       .reveal { opacity: 1; transform: none; }
+      .ambient { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="ambient one" aria-hidden="true"></div>
+  <div class="ambient two" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="Ishita Kapoor, home">
@@ -208,55 +277,72 @@
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
         <a href="#leadership">Leadership</a>
-        <a href="#skills">Skills</a>
-        <a class="nav-cta" href="#contact">Get in touch</a>
+        <a href="#skills">Toolkit</a>
+        <a class="nav-cta" href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="wrap">
-        <div class="eyebrow">Portfolio · Singapore</div>
-        <h1>Hi, I'm <span class="accent">Ishita.</span></h1>
-        <p class="hero-copy">I work across financial services, business operations and financial analysis, with a growing focus on how technology and data can make business processes smarter and more effective.</p>
-        <div class="hero-actions">
-          <a class="button" href="#experience">Explore my experience <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="button secondary" href="Ishita-Kapoor-Resume.pdf" target="_blank" rel="noopener">View résumé <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5v1h10v-1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow hero-enter">Portfolio · Singapore</div>
+          <h1 class="hero-enter delay-1">Connecting financial insight with <span class="accent">better business.</span></h1>
+          <p class="hero-copy hero-enter delay-2">I'm Ishita — a finance professional working across <strong>global markets operations, financial analysis and business strategy</strong>. I enjoy turning complex information into clear decisions, improving how work gets done and exploring where technology can create better outcomes.</p>
+          <div class="hero-actions hero-enter delay-2">
+            <a class="button" href="#experience">Explore experience <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button secondary" href="Ishita-Kapoor-Resume.pdf" target="_blank" rel="noopener">Download résumé <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 12.5v1h10v-1" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="hero-meta hero-enter delay-2">
+            <span><i class="dot"></i>Financial services</span>
+            <span><i class="dot"></i>Operations & analysis</span>
+            <span><i class="dot"></i>Technology & analytics</span>
+          </div>
         </div>
-        <div class="hero-meta">
-          <span><i class="dot"></i><strong>Financial services</strong></span>
-          <span><i class="dot"></i>Business operations</span>
-          <span><i class="dot"></i>Technology & analytics</span>
-        </div>
+
+        <aside class="hero-card" aria-label="Professional profile">
+          <div class="card-top"><span>Professional profile</span><span class="availability">Singapore PR</span></div>
+          <div class="monogram">IK</div>
+          <h2>Ishita Kapoor</h2>
+          <p class="role">Global Markets Operations · Finance · Technology</p>
+          <div class="card-divider"></div>
+          <div class="card-row"><span>Current role</span><span>Bank of America</span></div>
+          <div class="card-row"><span>Academic focus</span><span>FinTech & Analytics</span></div>
+          <div class="card-row"><span>Based in</span><span>Singapore</span></div>
+          <p class="hero-card-foot">Curious by nature. Analytical by training. Focused on practical impact.</p>
+        </aside>
       </div>
     </section>
 
     <div class="wrap">
-      <section class="stats reveal" aria-label="Selected experience at a glance">
-        <div class="stat"><strong>117</strong><span>APAC institutional and Priority Client accounts supported</span></div>
-        <div class="stat"><strong>12+</strong><span>Financial models developed for pilot deployments</span></div>
-        <div class="stat"><strong>20+</strong><span>Financial services clients supported at PwC</span></div>
-        <div class="stat"><strong>29</strong><span>R&amp;D projects supported at Rolls-Royce Corporate Lab</span></div>
+      <section class="stats" aria-label="Selected career highlights">
+        <div class="stat"><strong><span class="count" data-target="117">117</span></strong><span>APAC institutional and Priority Client accounts supported</span></div>
+        <div class="stat"><strong>~<span class="count" data-target="100">100</span></strong><span>Third-party vendor invoices coordinated each month</span></div>
+        <div class="stat"><strong><span class="count" data-target="12">12</span>+</strong><span>Financial models built for commercial pilot assessment</span></div>
+        <div class="stat"><strong><span class="count" data-target="35">35</span>%</strong><span>Increase in business development pipeline at Drip.ai</span></div>
       </section>
     </div>
 
     <section class="section" id="about">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-index">01 / About</div><h2>A little<br />about me.</h2></div>
-          <p class="section-intro">My experience spans global markets operations, financial modelling, transfer pricing, research and business development. Across these roles, I have worked with financial data, operational processes and stakeholders in both established organisations and an early-stage business.</p>
+          <div><div class="section-index">01 / About</div><h2 class="section-title">A perspective shaped by finance, operations and technology.</h2></div>
+          <p class="section-intro">My experience has taken me from professional services to an early-stage technology company and into global markets operations. Each environment has strengthened a different part of how I approach business problems: analytical rigour, commercial judgement, process discipline and cross-functional collaboration.</p>
         </div>
         <div class="about-grid">
           <article class="about-card reveal">
-            <h3>Business & finance</h3>
-            <p>From supporting institutional client billing operations to developing investment models and analysing financial services businesses, my work has centred on understanding how financial decisions and processes work in practice.</p>
-            <div class="focus-list"><span class="tag">Financial analysis</span><span class="tag">Global markets operations</span><span class="tag">Financial modelling</span><span class="tag">Transfer pricing</span></div>
+            <h3>What I bring</h3>
+            <p>I combine a grounding in banking and finance with hands-on experience in operational controls, financial modelling, client analysis and business development. I am comfortable working with detailed data, translating findings for stakeholders and coordinating across teams to move work forward.</p>
+            <div class="focus-list"><span class="tag">Financial analysis</span><span class="tag">Global markets operations</span><span class="tag">Financial modelling</span><span class="tag">Stakeholder management</span><span class="tag">Process improvement</span></div>
           </article>
-          <article class="about-card reveal">
-            <h3>Technology & analytics</h3>
-            <p>I use analytical and digital tools to work with data, assess performance and improve processes. My technical toolkit includes programming, data visualisation and workflow tools, alongside financial research platforms.</p>
-            <div class="focus-list"><span class="tag">Data & analytics</span><span class="tag">Process improvement</span><span class="tag">Alteryx</span><span class="tag">Power BI</span></div>
+          <article class="about-card reveal delay-a">
+            <h3>How I approach problems</h3>
+            <div class="approach-list">
+              <div class="approach-item"><span class="approach-num">01</span><div><strong>Understand the detail</strong><span>Get close to the data, workflow and commercial context before recommending a solution.</span></div></div>
+              <div class="approach-item"><span class="approach-num">02</span><div><strong>Connect the stakeholders</strong><span>Bring the right teams together and communicate findings in a practical, structured way.</span></div></div>
+              <div class="approach-item"><span class="approach-num">03</span><div><strong>Improve the outcome</strong><span>Look for opportunities to strengthen controls, simplify processes and use technology more effectively.</span></div></div>
+            </div>
           </article>
         </div>
       </div>
@@ -265,84 +351,88 @@
     <section class="section" id="experience">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-index">02 / Experience</div><h2>Where I've<br />worked.</h2></div>
-          <p class="section-intro">A selection of roles across financial services, technology, advisory and business development.</p>
+          <div><div class="section-index">02 / Experience</div><h2 class="section-title">Experience built across different business environments.</h2></div>
+          <p class="section-intro">From supporting institutional client programmes to evaluating new-market opportunities, each role has added a different perspective on how organisations manage risk, allocate resources and execute their priorities.</p>
         </div>
         <div class="experience-list">
           <article class="experience-item reveal">
-            <div class="role-date">Bank of America Merrill Lynch <span class="date">Feb 2026 – Present</span></div>
+            <div class="role-date">Bank of America Merrill Lynch<span class="date">Feb 2026 – Present</span></div>
             <div>
               <div class="role-title"><h3>Global Market Operations Analyst</h3><span class="role-location">Singapore</span></div>
               <ul>
-                <li>Manage fees and billing operations for 117 APAC institutional and Priority Client accounts, overseeing equities-linked soft dollar trade validation, lifecycle management and balance reconciliation.</li>
-                <li>Coordinate with Front Office, Finance and Payments to resolve billing discrepancies and process approximately 100 third-party vendor invoices monthly using Merit, Commcise and S&amp;P Research Manager.</li>
-                <li>Support UAT, system enhancements and control improvements, leveraging Alteryx and Microsoft Copilot to streamline workflows and target 50 hours in annual time savings.</li>
+                <li>Oversee the fee and billing lifecycle for 117 APAC institutional and Priority Client accounts, covering validation and reconciliation across equities-linked soft dollar programmes.</li>
+                <li>Work with Front Office, Finance and Payments to investigate billing breaks and coordinate around 100 third-party vendor invoices each month, using Merit, Commcise and S&amp;P Research Manager.</li>
+                <li>Contribute to user testing, control enhancements and workflow redesign. Apply Alteryx and Microsoft Copilot to streamline recurring tasks, with a target of saving approximately 50 hours annually.</li>
               </ul>
+              <div class="tools-line"><strong>Focus:</strong> Fees & billing · Trade lifecycle · Reconciliation · Controls · Workflow automation</div>
             </div>
           </article>
           <article class="experience-item reveal">
-            <div class="role-date">Drip.ai <span class="date">Dec 2024 – Nov 2025</span></div>
+            <div class="role-date">Drip.ai<span class="date">Dec 2024 – Nov 2025</span></div>
             <div>
               <div class="role-title"><h3>Associate, CEO’s Office</h3><span class="role-location">Singapore</span></div>
               <ul>
-                <li>Developed and optimised 12+ advanced financial models assessing ROI, payback periods, IRR/NPV, and scenario and sensitivity analyses for water-from-air pilot deployments, enabling data-backed capital allocation decisions and investment pitches to prospects in mining, FMCG and data centre sectors.</li>
-                <li>Executed market intelligence and outreach to 200+ prospects across competitors and target clients; produced 10 investor-grade pitch decks for pilot launches and helped drive a 35% increase in the business development pipeline across strategic sectors.</li>
+                <li>Built more than 12 financial models to evaluate water-from-air pilot deployments, translating project assumptions into ROI, payback, IRR/NPV and scenario analyses for investment and capital-allocation discussions.</li>
+                <li>Mapped over 200 prospective clients and competitors across mining, FMCG and data centres; developed 10 investor-facing pitch decks and supported a 35% increase in the business development pipeline.</li>
               </ul>
+              <div class="tools-line"><strong>Focus:</strong> Financial modelling · Market intelligence · Commercial strategy · Investor materials</div>
             </div>
           </article>
           <article class="experience-item reveal">
-            <div class="role-date">PricewaterhouseCoopers (PwC) <span class="date">Jul 2023 – Sep 2024</span></div>
+            <div class="role-date">PricewaterhouseCoopers (PwC)<span class="date">Jul 2023 – Sep 2024</span></div>
             <div>
               <div class="role-title"><h3>Transfer Pricing Associate</h3><span class="role-location">Singapore</span></div>
               <ul>
-                <li>Formulated and executed transfer pricing strategies for 20+ financial services clients, ensuring adherence to the OECD Transfer Pricing Guidelines, local tax regulations and industry standards.</li>
-                <li>Performed financial analyses and benchmarking studies using S&amp;P Capital IQ, Bloomberg, Reuters and proprietary databases, delivering solutions that generated an average of 20% tax savings for clients.</li>
+                <li>Worked with more than 20 financial services clients across banking, capital markets, asset management and insurance, developing transfer-pricing analyses aligned with OECD guidance and local tax requirements.</li>
+                <li>Used financial databases and benchmarking methods to assess transactions and support client recommendations, contributing to engagements that delivered average tax savings of 20%.</li>
               </ul>
+              <div class="tools-line"><strong>Tools:</strong> S&amp;P Capital IQ · Bloomberg · Reuters · Proprietary databases</div>
             </div>
           </article>
           <article class="experience-item reveal">
-            <div class="role-date">Ernst &amp; Young (EY) <span class="date">Dec 2022 – Feb 2023</span></div>
+            <div class="role-date">Ernst &amp; Young (EY)<span class="date">Dec 2022 – Feb 2023</span></div>
             <div>
               <div class="role-title"><h3>Tax Intern</h3><span class="role-location">Singapore</span></div>
               <ul>
-                <li>Supported tax advisory and filings for 7+ clients in banking, asset management and insurance, identifying strategies that reduced tax liabilities by up to 15%.</li>
-                <li>Streamlined compliance workflows and documentation, cutting turnaround time by 20% and lowering audit risk.</li>
+                <li>Supported tax advisory and filing work for 7+ banking, asset management and insurance clients, helping identify approaches that reduced tax liabilities by up to 15%.</li>
+                <li>Improved the organisation of compliance documentation and recurring workflows, helping reduce turnaround time by 20% while lowering audit risk.</li>
               </ul>
             </div>
           </article>
           <article class="experience-item reveal">
-            <div class="role-date">Konsyg <span class="date">Jun 2022 – Aug 2022</span></div>
+            <div class="role-date">Konsyg<span class="date">Jun 2022 – Aug 2022</span></div>
             <div>
               <div class="role-title"><h3>Business Development &amp; Research Intern</h3><span class="role-location">Singapore</span></div>
               <ul>
-                <li>Led research and business development to identify and craft targeted prospect lists, uncovering 50+ investment opportunities aligned with client goals and contributing to a 30% increase in successful client engagements.</li>
+                <li>Researched markets and built targeted prospect lists, identifying 50+ investment opportunities aligned with client objectives and contributing to a 30% increase in successful client engagements.</li>
               </ul>
             </div>
           </article>
           <article class="experience-item reveal">
-            <div class="role-date">Advisors Alliance Group <span class="date">Sep 2021 – Oct 2021</span></div>
+            <div class="role-date">Advisors Alliance Group<span class="date">Sep 2021 – Oct 2021</span></div>
             <div>
               <div class="role-title"><h3>Financial Services Intern</h3><span class="role-location">Singapore</span></div>
               <ul>
-                <li>Completed a financial advisory training programme, applying estate planning and portfolio management concepts through 50+ hours of case studies and simulations and achieving 95% accuracy on client portfolio assessments.</li>
+                <li>Completed 50+ hours of practical training in financial advisory, applying estate-planning and portfolio-management concepts through case studies and simulations; achieved 95% accuracy in client portfolio assessments.</li>
               </ul>
             </div>
           </article>
           <article class="experience-item reveal">
-            <div class="role-date">Ernst &amp; Young (EY) <span class="date">May 2021 – Aug 2021</span></div>
+            <div class="role-date">Ernst &amp; Young (EY)<span class="date">May 2021 – Aug 2021</span></div>
             <div>
               <div class="role-title"><h3>Summer Intern, Tax &amp; Regulatory Services</h3><span class="role-location">Delhi, India</span></div>
               <ul>
-                <li>Prepared a research report on Special Purpose Acquisition Companies (SPACs), analysing structures, market trends and Indian case studies; used Excel and Power BI to model and assess 12 SPAC deals for financial performance, deal structure and tax implications in client advisory projects.</li>
+                <li>Prepared a research report on SPAC structures, market developments and Indian case studies, then used Excel and Power BI to assess 12 SPAC transactions across deal structure, financial performance and tax considerations.</li>
               </ul>
+              <div class="tools-line"><strong>Tools:</strong> Excel · Power BI</div>
             </div>
           </article>
           <article class="experience-item reveal">
-            <div class="role-date">Rolls-Royce Corporate Lab @ NTU <span class="date">Jan 2021 – Apr 2021</span></div>
+            <div class="role-date">Rolls-Royce Corporate Lab @ NTU<span class="date">Jan 2021 – Apr 2021</span></div>
             <div>
               <div class="role-title"><h3>Project Management Office (PMO) Intern</h3><span class="role-location">Singapore</span></div>
               <ul>
-                <li>Supported the execution of 29 R&amp;D projects under Rolls-Royce and NTU’s renewed S$88M partnership by managing schedules, tracking deliverables, monitoring process and cost targets, overseeing compliance documentation and streamlining cross-team communications.</li>
+                <li>Supported delivery governance for 29 R&amp;D projects under the renewed S$88M Rolls-Royce–NTU partnership, tracking schedules, milestones, cost and process targets, compliance records and cross-team updates.</li>
               </ul>
             </div>
           </article>
@@ -353,8 +443,8 @@
     <section class="section" id="education">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-index">03 / Education</div><h2>Learning &<br />development.</h2></div>
-          <p class="section-intro">Academic training in business, banking and finance, complemented by professional certifications across modelling, capital markets, wealth management and financial technology.</p>
+          <div><div class="section-index">03 / Education</div><h2 class="section-title">Academic foundations and continued learning.</h2></div>
+          <p class="section-intro">A business education grounded in banking and finance, complemented by professional qualifications and postgraduate study focused on the application of technology in business.</p>
         </div>
         <div class="education-grid">
           <article class="education-card featured reveal">
@@ -368,10 +458,11 @@
             <p>Bachelor of Business (Honours), specialising in Banking &amp; Finance.</p>
             <p class="sub">Recipient of the 3-year MOE Tuition Grant · Singapore</p>
           </article>
-          <article class="education-card reveal">
+          <article class="education-card reveal delay-a">
             <div class="education-date">Nov 2024 – Nov 2025</div>
             <h3>CFI Institute</h3>
-            <p>Financial Modelling &amp; Valuation Analyst (FMVA), Financial Planning &amp; Wealth Management Professional (FPWMP), Capital Markets &amp; Securities Analyst (CMSA), Commercial Banking &amp; Credit Analyst (CBCA), and FinTech Industry Professional (FTIP).</p>
+            <p>Professional certifications spanning financial modelling, wealth management, capital markets, commercial banking and fintech.</p>
+            <div class="cert-list"><span>FMVA</span><span>FPWMP</span><span>CMSA</span><span>CBCA</span><span>FTIP</span></div>
           </article>
         </div>
       </div>
@@ -380,27 +471,27 @@
     <section class="section" id="leadership">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-index">04 / Leadership</div><h2>Beyond the<br />classroom.</h2></div>
-          <p class="section-intro">University and startup community experiences focused on building connections, supporting founders and applying investment research.</p>
+          <div><div class="section-index">04 / Leadership</div><h2 class="section-title">Building connections beyond the role.</h2></div>
+          <p class="section-intro">Alongside academic and professional commitments, I have contributed to startup communities, industry partnerships and student-led investment research.</p>
         </div>
         <div class="leadership-list">
           <article class="leadership-card reveal">
             <div class="date">May 2022 – Aug 2022</div>
             <h3>Gen E, Singapore</h3>
             <div class="position">Assistant Program Manager</div>
-            <p>Bridged 12+ established startups and SMEs with 20+ early-stage founders, designing matchmaking sessions and knowledge-sharing workshops to support startup growth and collaboration.</p>
+            <p>Connected 12+ established startups and SMEs with more than 20 early-stage founders, shaping matchmaking sessions and knowledge-sharing workshops to encourage collaboration and growth.</p>
           </article>
-          <article class="leadership-card reveal">
+          <article class="leadership-card reveal delay-a">
             <div class="date">Sep 2021 – May 2022</div>
             <h3>NTU Social Impact Catalyst Club (SIC)</h3>
             <div class="position">Corporate Liaison Director</div>
-            <p>Secured 8 industry and VC partners through networking and consultancy events, connecting 30+ leaders and alumni with student teams, including a COVID-19 project with partners across hospitality, healthcare and tourism.</p>
+            <p>Brought 8 industry and VC partners into student initiatives, organising events that connected 30+ leaders and alumni with project teams, including a COVID-19 response project.</p>
           </article>
-          <article class="leadership-card reveal">
+          <article class="leadership-card reveal delay-b">
             <div class="date">Aug 2021 – May 2022</div>
             <h3>NTU Quantitative Asset Management Club</h3>
             <div class="position">Investment Analyst</div>
-            <p>Researched and backtested 2 crypto trading strategies, evaluating regime prediction models and benchmark indices to support club portfolio decisions and data-driven analysis.</p>
+            <p>Researched and backtested two crypto trading strategies, comparing regime-prediction models and benchmark indices to inform student portfolio discussions.</p>
           </article>
         </div>
       </div>
@@ -409,23 +500,23 @@
     <section class="section" id="skills">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="section-index">05 / Skills</div><h2>Tools &<br />languages.</h2></div>
-          <p class="section-intro">A practical toolkit across programming, analytics, visualisation, financial platforms and multilingual communication.</p>
+          <div><div class="section-index">05 / Toolkit</div><h2 class="section-title">Tools, platforms and languages.</h2></div>
+          <p class="section-intro">A practical mix of analytical tools, financial information platforms and communication skills used across research, modelling and day-to-day business workflows.</p>
         </div>
         <div class="skills-grid">
           <article class="skill-card reveal">
             <h3>Programming & analytics</h3>
             <div class="focus-list"><span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">VBA</span><span class="tag">Alteryx</span></div>
           </article>
-          <article class="skill-card reveal">
+          <article class="skill-card reveal delay-a">
             <h3>Data visualisation</h3>
             <div class="focus-list"><span class="tag">Power BI</span><span class="tag">Tableau</span></div>
           </article>
           <article class="skill-card reveal">
             <h3>Productivity & financial platforms</h3>
-            <div class="focus-list"><span class="tag">Advanced Excel</span><span class="tag">Word</span><span class="tag">PowerPoint</span><span class="tag">S&amp;P Capital IQ</span><span class="tag">PitchBook</span></div>
+            <div class="focus-list"><span class="tag">Advanced Excel</span><span class="tag">Microsoft Word</span><span class="tag">PowerPoint</span><span class="tag">S&amp;P Capital IQ</span><span class="tag">PitchBook</span><span class="tag">Bloomberg</span><span class="tag">Reuters</span><span class="tag">Commcise</span><span class="tag">Merit</span><span class="tag">S&amp;P Research Manager</span><span class="tag">Microsoft Copilot</span></div>
           </article>
-          <article class="skill-card reveal">
+          <article class="skill-card reveal delay-a">
             <h3>Languages</h3>
             <div class="focus-list"><span class="tag">English · Full professional</span><span class="tag">Hindi · Native</span><span class="tag">Thai · Intermediate</span><span class="tag">Spanish · Intermediate</span><span class="tag">Punjabi · Limited</span></div>
           </article>
@@ -438,8 +529,8 @@
         <div class="contact-panel reveal">
           <div>
             <div class="section-index">06 / Contact</div>
-            <h2>Let's connect.</h2>
-            <p>For professional opportunities, collaboration or a conversation, please feel free to reach out.</p>
+            <h2>Open to good conversations.</h2>
+            <p>For professional opportunities, collaboration or a discussion on finance, technology and business, please feel free to get in touch.</p>
             <div class="contact-details">
               <a href="mailto:ishitaakapoor.2001@gmail.com">ishitaakapoor.2001@gmail.com</a>
               <a href="tel:+6586165146">+65 8616 5146</a>
@@ -472,16 +563,58 @@
         menuButton.setAttribute('aria-expanded', 'false');
       });
     });
+
     document.getElementById('year').textContent = new Date().getFullYear();
-    const observer = new IntersectionObserver((entries) => {
+
+    const progress = document.querySelector('.scroll-progress');
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progressValue = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = `${progressValue}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+    }, { threshold: 0.09, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+
+    const countObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const element = entry.target;
+        const target = Number(element.dataset.target);
+        const duration = 850;
+        const start = performance.now();
+        const animate = (now) => {
+          const progressValue = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progressValue, 3);
+          element.textContent = Math.round(target * eased).toString();
+          if (progressValue < 1) requestAnimationFrame(animate);
+        };
+        requestAnimationFrame(animate);
+        observer.unobserve(element);
+      });
+    }, { threshold: .7 });
+    document.querySelectorAll('.count').forEach((element) => countObserver.observe(element));
+
+    const sections = document.querySelectorAll('main section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]:not(.nav-cta)');
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navAnchors.forEach((anchor) => {
+          anchor.classList.toggle('active', anchor.getAttribute('href') === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach((section) => activeObserver.observe(section));
   </script>
 </body>
 </html>
